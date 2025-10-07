@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vazann Tech Solution - Inovasi Digital untuk Masa Depan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --dark: #0a0a1a;
+            --dark-light: #1a1a2e;
+            --text: #ffffff;
+            --text-muted: #a0a0c0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Loading Screen */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-logo {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 3px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .loader-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            animation: loading 1.5s ease-in-out infinite;
+        }
+
+        @keyframes loading {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 9999;
+            transition: width 0.1s;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(20px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+            transition: all 0.3s;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 26, 0.95);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+            padding: 0.8rem 5%;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--text);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1e1e3f 0%, var(--dark) 100%);
+        }
+
+        .gradient-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.15) 0%, transparent 50%);
+            animation: gradientShift 10s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease 0.2s both;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border: none;
+            border-radius: 50px;
+            color: var(--text);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .cta-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 50%;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0.6;
+            }
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: var(--dark-light);
+            padding: 4rem 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 5%;
+            min-height: auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .vision-mission {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .vm-card {
+            background: rgba(102, 126, 234, 0.05);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .vm-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .vm-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .vm-card p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .vm-card ul {
+            list-style: none;
+        }
+
+        .vm-card li {
+            padding: 0.8rem 0;
+            color: var(--text-muted);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .vm-card li::before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: rgba(102, 126, 234, 0.05);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+            border-color: rgba(102, 126, 234, 0.6);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-list {
+            list-style: none;
+            color: var(--text-muted);
+        }
+
+        .service-list li {
+            padding: 0.5rem 0;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-list li::before {
+            content: "→";
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Tech Stack Section */
+        .tech-stack {
+            background: var(--dark-light);
+            padding: 4rem 5%;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .tech-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            transition: all 0.3s;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .tech-item i {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tech-item span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            background: rgba(102, 126, 234, 0.05);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            text-align: center;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            background: rgba(102, 126, 234, 0.1);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .team-card:hover .team-avatar {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .team-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .team-card .role {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .team-card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .portfolio-card {
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.4);
+        }
+
+        .portfolio-image {
+            height: 250px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .portfolio-card:hover .portfolio-image::before {
+            opacity: 1;
+        }
+
+        .portfolio-info {
+            padding: 1.5rem;
+        }
+
+        .portfolio-info h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .portfolio-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 0.3rem 0.8rem;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: var(--dark-light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: rgba(102, 126, 234, 0.05);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            opacity: 0.3;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+
+        .testimonial-text {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            color: var(--primary);
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .stars {
+            color: #fbbf24;
+            margin-top: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-item {
+            background: rgba(102, 126, 234, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .contact-item p {
+            color: var(--text-muted);
+        }
+
+        .contact-item a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 5rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(102, 126, 234, 0.2);
+            border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .cta-section p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .back-to-top i {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+            animation: bounce 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float i {
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-light);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .footer-slogan {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: all 0.3s;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        footer p {
+            color: var(--text-muted);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(10, 10, 26, 0.98);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 3rem;
+                transition: right 0.3s;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 3rem 5%;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .cta-button {
+                width: 100%;
+            }
+
+            .vision-mission {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">Vazann Tech</div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="logo">Vazann Tech</div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" onclick="closeMenu()">Home</a></li>
+            <li><a href="#about" onclick="closeMenu()">Tentang</a></li>
+            <li><a href="#services" onclick="closeMenu()">Layanan</a></li>
+            <li><a href="#tech" onclick="closeMenu()">Teknologi</a></li>
+            <li><a href="#team" onclick="closeMenu()">Tim</a></li>
+            <li><a href="#portfolio" onclick="closeMenu()">Portfolio</a></li>
+            <li><a href="#testimonials" onclick="closeMenu()">Testimonial</a></li>
+            <li><a href="#contact" onclick="closeMenu()">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="gradient-bg"></div>
+        <div class="particles" id="particles"></div>
+        <div class="hero-content">
+            <h1>Vazann Tech Solution</h1>
+            <p>Transformasi Digital Dimulai dari Sini. Wujudkan Inovasi Bisnis Anda Bersama Kami.</p>
+            <div class="hero-buttons">
+                <button class="cta-button" onclick="location.href='#contact'">
+                    <i class="fas fa-rocket"></i> Mulai Konsultasi
+                </button>
+                <button class="cta-button cta-secondary" onclick="location.href='#portfolio'">
+                    <i class="fas fa-briefcase"></i> Lihat Portfolio
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item fade-in">
+                <div class="stat-icon"><i class="fas fa-project-diagram"></i></div>
+                <div class="stat-number" data-target="500">0</div>
+                <div class="stat-label">Proyek Selesai</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-number" data-target="350">0</div>
+                <div class="stat-label">Klien Puas</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                <div class="stat-number" data-target="25">0</div>
+                <div class="stat-label">Penghargaan</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-icon"><i class="fas fa-calendar"></i></div>
+                <div class="stat-number" data-target="8">0</div>
+                <div class="stat-label">Tahun Pengalaman</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">Tentang Kami</h2>
+        <p class="section-subtitle">Partner terpercaya untuk transformasi digital bisnis Anda</p>
+        <div class="about-content">
+            <p class="about-text fade-in">
+                Vazann Tech Solution adalah perusahaan teknologi yang berkomitmen memberikan solusi digital terintegrasi. 
+                Kami mengombinasikan kreativitas, teknologi terkini, dan pemahaman mendalam terhadap kebutuhan bisnis untuk 
+                menciptakan produk digital yang tidak hanya fungsional, tetapi juga memberikan dampak nyata bagi pertumbuhan bisnis Anda.
+            </p>
+            
+            <div class="vision-mission">
+                <div class="vm-card fade-in">
+                    <h3><i class="fas fa-eye"></i> Visi</h3>
+                    <p>Menjadi perusahaan teknologi terkemuka di Indonesia yang memberikan solusi digital terintegrasi dan inovatif, serta menjadi pilihan utama dalam transformasi digital untuk semua kalangan bisnis.</p>
+                </div>
+                <div class="vm-card fade-in">
+                    <h3><i class="fas fa-bullseye"></i> Misi</h3>
+                    <ul>
+                        <li>Mengembangkan website dan aplikasi yang fungsional, modern, serta mudah digunakan</li>
+                        <li>Menyediakan berbagai perangkat digital dengan kualitas terbaik dan harga kompetitif</li>
+                        <li>Menjadi mitra jangka panjang dalam digitalisasi bisnis, pendidikan, dan institusi</li>
+                        <li>Memberikan layanan pelanggan yang cepat, ramah, dan profesional dengan support 24/7</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Layanan Kami</h2>
+        <p class="section-subtitle">Solusi digital lengkap untuk kebutuhan bisnis modern Anda</p>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                <h3>Pembuatan Website</h3>
+                <p>Website profesional, cepat, dan responsif dengan teknologi terkini untuk meningkatkan presence digital bisnis Anda.</p>
+                <ul class="service-list">
+                    <li>Website Company Profile</li>
+                    <li>E-Commerce & Toko Online</li>
+                    <li>Website Instansi / Sekolah</li>
+                    <li>Landing Page Produk / Jasa</li>
+                    <li>Portal Berita & Blog</li>
+                </ul>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Pengembangan Aplikasi</h3>
+                <p>Aplikasi mobile dan web custom dengan UX/UI modern sesuai kebutuhan spesifik bisnis Anda.</p>
+                <ul class="service-list">
+                    <li>Aplikasi Android & iOS Native</li>
+                    <li>Progressive Web App (PWA)</li>
+                    <li>Dashboard Admin & CMS</li>
+                    <li>Sistem Manajemen Bisnis (ERP)</li>
+                    <li>Aplikasi E-Learning</li>
+                </ul>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-shopping-cart"></i></div>
+                <h3>Penjualan Device & IT</h3>
+                <p>Perangkat digital berkualitas tinggi dengan garansi resmi untuk mendukung operasional bisnis Anda.</p>
+                <ul class="service-list">
+                    <li>Laptop, PC & Workstation</li>
+                    <li>Smartphone & Tablet Premium</li>
+                    <li>IoT Device & Smart Solutions</li>
+                    <li>Networking & Server Equipment</li>
+                    <li>Accessories & Peripherals</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="tech-stack" id="tech">
+        <h2 class="section-title">Teknologi yang Kami Gunakan</h2>
+        <p class="section-subtitle">Tools dan framework modern untuk hasil maksimal</p>
+        <div class="tech-grid">
+            <div class="tech-item fade-in">
+                <i class="fab fa-react"></i>
+                <span>React</span>
+            </div>
+            <div class="tech-item fade-in">
+                <i class="fab fa-node-js"></i>
+                <span>Node.js</span>
+            </div>
+            <div class="tech-item fade-in">
+                <i class="fab fa-python"></i>
+                <span>Python</span>
+            </div>
+            <div class="tech-item fade-in">
+                <i class="fab fa-flutter"></i>
+                <span>Flutter</span>
+            </div>
+            <div class="tech-item fade-in">
+                <i class="fab fa-figma"></i>
+                <span>Figma</span>
+            </div>
+            <div class="tech-item fade-in">
+                <i class="fab fa-docker"></i>
+                <span>Docker</span>
+            </div>
+            <div class="tech-item fade-in">
+                <i class="fab fa-aws"></i>
+                <span>AWS</span>
+            </div>
+            <div class="tech-item fade-in">
+                <i class="fab fa-google"></i>
+                <span>Firebase</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team">
+        <h2 class="section-title">Tim Profesional Kami</h2>
+        <p class="section-subtitle">Expert di bidangnya untuk memberikan hasil terbaik</p>
+        <div class="team-grid">
+            <div class="team-card fade-in">
+                <div class="team-avatar">FA</div>
+                <h3>Fikri Adzani Hernaldi</h3>
+                <p class="role">CEO & Founder</p>
+                <p>Visioner dan pemimpin utama perusahaan yang berfokus pada strategi digital dan pengembangan inovasi teknologi.</p>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-avatar">ZA</div>
+                <h3>Muhammad Zanni Aqil Mauludin</h3>
+                <p class="role">Chief Operating Officer</p>
+                <p>Memastikan seluruh proyek berjalan efisien, tepat waktu, dan sesuai dengan target yang ditetapkan.</p>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-avatar">MR</div>
+                <h3>Muhammad Rizki</h3>
+                <p class="role">Lead Developer</p>
+                <p>Mengawasi proses development dan memastikan code quality dengan performa optimal.</p>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-avatar">KC</div>
+                <h3>Kahfi Chandra Ariza</h3>
+                <p class="role">Frontend Developer</p>
+                <p>Expert dalam desain antarmuka menggunakan HTML, CSS, JavaScript, React, dan Vue.js.</p>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-avatar">BF</div>
+                <h3>Banu Faras Kunanda</h3>
+                <p class="role">Backend Developer</p>
+                <p>Mengelola sistem server, database, API, dan integrasi dengan Node.js & PostgreSQL.</p>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-avatar">AS</div>
+                <h3>Ahmad Seno Aji</h3>
+                <p class="role">Mobile App Developer</p>
+                <p>Spesialis aplikasi Android & iOS dengan framework Flutter, Kotlin, dan Swift.</p>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-avatar">AF</div>
+                <h3>Ardan Fachrial</h3>
+                <p class="role">UI/UX Designer</p>
+                <p>Menciptakan pengalaman pengguna yang menarik, intuitif, dan conversion-focused.</p>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-avatar">FH</div>
+                <h3>Fawwazy Haidar Ramadhan</h3>
+                <p class="role">Graphic Designer</p>
+                <p>Menangani branding visual, ilustrasi, dan kebutuhan desain media digital perusahaan.</p>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-avatar">AR</div>
+                <h3>Arya Rizki</h3>
+                <p class="role">Digital Marketing Specialist</p>
+                <p>Mengatur strategi promosi digital, SEO, SEM, dan kampanye brand awareness.</p>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-avatar">MF</div>
+                <h3>Muhammad Fatih Al-Azzam</h3>
+                <p class="role">Sales Executive</p>
+                <p>Fokus pada komunikasi dengan klien, presentasi produk, dan peningkatan penjualan.</p>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-avatar">JA</div>
+                <h3>Jibriel Axl</h3>
+                <p class="role">Customer Service</p>
+                <p>Memastikan kepuasan pelanggan terjaga dengan respon cepat dan solusi efektif.</p>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-avatar">EA</div>
+                <h3>Erol Achmad</h3>
+                <p class="role">R&D Engineer</p>
+                <p>Mengembangkan solusi inovatif dan melakukan riset teknologi terbaru.</p>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-avatar">FA</div>
+                <h3>Faris Anas</h3>
+                <p class="role">System Analyst</p>
+                <p>Menganalisis kebutuhan klien untuk merancang sistem yang efisien dan scalable.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <h2 class="section-title">Portfolio Proyek</h2>
+        <p class="section-subtitle">Karya terbaik kami untuk klien dari berbagai industri</p>
+        <div class="portfolio-grid">
+            <div class="portfolio-card fade-in">
+                <div class="portfolio-image"><i class="fas fa-school"></i></div>
+                <div class="portfolio-info">
+                    <h3>SmartSchool.ID</h3>
+                    <p>Platform sistem informasi sekolah digital lengkap dengan manajemen akademik, absensi, dan pembayaran online.</p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Web App</span>
+                        <span class="tag">Education</span>
+                        <span class="tag">Dashboard</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card fade-in">
+                <div class="portfolio-image"><i class="fas fa-store"></i></div>
+                <div class="portfolio-info">
+                    <h3>V-Store App</h3>
+                    <p>Platform e-commerce multi-vendor dengan sistem pembayaran terintegrasi dan tracking real-time.</p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Mobile App</span>
+                        <span class="tag">E-Commerce</span>
+                        <span class="tag">Payment</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card fade-in">
+                <div class="portfolio-image"><i class="fas fa-mug-hot"></i></div>
+                <div class="portfolio-info">
+                    <h3>KopiManis.ID</h3>
+                    <p>Website branding dan e-commerce untuk UMKM kopi lokal dengan fitur order dan loyalty program.</p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Website</span>
+                        <span class="tag">UMKM</span>
+                        <span class="tag">Branding</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card fade-in">
+                <div class="portfolio-image"><i class="fas fa-heartbeat"></i></div>
+                <div class="portfolio-info">
+                    <h3>MedisPlus</h3>
+                    <p>Aplikasi reservasi dan manajemen pasien untuk klinik dengan integrasi rekam medis elektronik.</p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Healthcare</span>
+                        <span class="tag">Mobile</span>
+                        <span class="tag">CRM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title">Apa Kata Klien Kami</h2>
+        <p class="section-subtitle">Kepuasan klien adalah prioritas utama kami</p>
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-in">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <p class="testimonial-text">
+                    "Vazann Tech sangat profesional dalam menangani proyek website sekolah kami. Hasilnya melebihi ekspektasi dan sangat membantu operasional harian."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">BW</div>
+                    <div class="author-info">
+                        <h4>Budi Santoso</h4>
+                        <p>Kepala Sekolah, SMA Negeri 1</p>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-in">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <p class="testimonial-text">
+                    "Tim yang sangat responsif dan kreatif. Aplikasi mobile yang dibuat sangat user-friendly dan membantu meningkatkan penjualan kami hingga 200%."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SA</div>
+                    <div class="author-info">
+                        <h4>Siti Aminah</h4>
+                        <p>Owner, Toko Fashion Online</p>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-in">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <p class="testimonial-text">
+                    "Kualitas kerja luar biasa dengan harga yang kompetitif. Support after sales juga sangat membantu. Highly recommended!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">DR</div>
+                    <div class="author-info">
+                        <h4>Dr. Rudi Hartono</h4>
+                        <p>Direktur, Klinik Sehat Sejahtera</p>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Hubungi Kami</h2>
+        <p class="section-subtitle">Mari wujudkan ide digital Anda bersama kami</p>
+        <div class="contact-content">
+            <div class="contact-grid">
+                <div class="contact-item fade-in">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>Alamat</h3>
+                    <p>Jl. Radar Auri No. 94<br>Jakarta, Indonesia 40132</p>
+                </div>
+
+                <div class="contact-item fade-in">
+                    <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                    <h3>Telepon</h3>
+                    <p><a href="tel:+6281234567890">+62 882-9467-8247</a></p>
+                </div>
+
+                <div class="contact-item fade-in">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <h3>Email</h3>
+                    <p><a href="mailto:info@vazanntech.id">info@vazanntech.id</a></p>
+                </div>
+
+                <div class="contact-item fade-in">
+                    <div class="contact-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Website</h3>
+                    <p><a href="http://www.vazanntech.id" target="_blank">www.vazanntech.id</a></p>
+                </div>
+
+                <div class="contact-item fade-in">
+                    <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+                    <h3>Instagram</h3>
+                    <p><a href="https://instagram.com/vazanntech" target="_blank">@vazanntech</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Siap Memulai Proyek Digital Anda?</h2>
+        <p>Konsultasikan kebutuhan digital bisnis Anda dengan tim expert kami sekarang juga!</p>
+        <button class="cta-button" onclick="location.href='#contact'">
+            <i class="fas fa-comments"></i> Hubungi Kami Sekarang
+        </button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-slogan">"Mewujudkan Ide, Menggerakkan Inovasi, dan Membangun Masa Depan Digital Bersama Anda."</p>
+        <div class="footer-social">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p>&copy; 2025 Vazann Tech Solution. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/6281234567890" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Scroll Progress
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (window.scrollY / scrollHeight) * 100;
+            scrollProgress.style.width = scrolled + '%';
+
+            // Navbar scroll effect
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Back to top button
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.remove('active');
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Counter Animation for Stats
+        const counters = document.querySelectorAll('.stat-number');
+        let counterAnimated = false;
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !counterAnimated) {
+                    counterAnimated = true;
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        const duration = 2000;
+                        const step = target / (duration / 16);
+                        let current = 0;
+
+                        const updateCounter = () => {
+                            current += step;
+                            if (current < target) {
+                                counter.textContent = Math.floor(current) + '+';
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.textContent = target + '+';
+                            }
+                        };
+                        updateCounter();
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelector('.stats-section').addEventListener('mouseenter', () => {
+            if (!counterAnimated) {
+                counterObserver.observe(document.querySelector('.stats-section'));
+            }
+        });
+
+        counterObserver.observe(document.querySelector('.stats-section'));
+
+        // Create Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 8 + 3 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Back to Top Function
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Service Card Enhanced Hover
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.borderColor = 'rgba(102, 126, 234, 0.6)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.borderColor = 'rgba(102, 126, 234, 0.2)';
+            });
+        });
+
+        // Portfolio Card Click Effect
+        document.querySelectorAll('.portfolio-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Add subtle scale effect on click
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 100);
+            });
+        });
+
+        // Testimonial Cards Stagger Animation
+        const testimonialCards = document.querySelectorAll('.testimonial-card');
+        testimonialCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.2}s`;
+        });
+
+        // Team Cards Stagger Animation
+        const teamCards = document.querySelectorAll('.team-card');
+        teamCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // Console Welcome Message
+        console.log('%c✨ Vazann Tech Solution ✨', 'color: #667eea; font-size: 24px; font-weight: bold; text-shadow: 2px 2px 4px rgba(102, 126, 234, 0.3);');
+        console.log('%cMewujudkan Ide, Menggerakkan Inovasi!', 'color: #764ba2; font-size: 16px; font-weight: 600;');
+        console.log('%c🚀 Website ini dibuat dengan dedikasi tinggi untuk memberikan pengalaman terbaik', 'color: #a0a0c0; font-size: 12px;');
+        console.log('%c📧 Hubungi kami: info@vazanntech.id', 'color: #667eea; font-size: 12px;');
+
+        // Enhanced Cursor Effect (Optional - untuk desktop)
+        if (window.innerWidth > 768) {
+            const cursor = document.createElement('div');
+            cursor.style.cssText = `
+                position: fixed;
+                width: 20px;
+                height: 20px;
+                border: 2px solid rgba(102, 126, 234, 0.5);
+                border-radius: 50%;
+                pointer-events: none;
+                transition: transform 0.2s, border-color 0.2s;
+                z-index: 9999;
+                display: none;
+            `;
+            document.body.appendChild(cursor);
+
+            let mouseX = 0, mouseY = 0;
+            let cursorX = 0, cursorY = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            function animateCursor() {
+                cursorX += (mouseX - cursorX) * 0.1;
+                cursorY += (mouseY - cursorY) * 0.1;
+                cursor.style.left = cursorX + 'px';
+                cursor.style.top = cursorY + 'px';
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+
+            // Show cursor on hover interactive elements
+            const interactiveElements = document.querySelectorAll('a, button, .service-card, .portfolio-card, .team-card');
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.style.display = 'block';
+                    cursor.style.transform = 'scale(1.5)';
+                    cursor.style.borderColor = 'rgba(102, 126, 234, 1)';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.style.transform = 'scale(1)';
+                    cursor.style.borderColor = 'rgba(102, 126, 234, 0.5)';
+                });
+            });
+        }
+
+        // Lazy Loading for Images (if you add images later)
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.classList.add('loaded');
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img[data-src]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.gradient-bg');
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // CTA Button Ripple Effect
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.3);
+                    left: ${x}px;
+                    top: ${y}px;
+                    pointer-events: none;
+                    animation: ripple-animation 0.6s ease-out;
+                `;
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple-animation {
+                0% {
+                    transform: scale(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Typewriter Effect for Hero Text (Optional Enhancement)
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.textContent = '';
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Activate typewriter on load (optional)
+        // window.addEventListener('load', () => {
+        //     const heroTitle = document.querySelector('.hero h1');
+        //     const originalText = heroTitle.textContent;
+        //     typeWriter(heroTitle, originalText, 50);
+        // });
+
+        // Form validation (if you add a contact form later)
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Add gradient animation to cards
+        setInterval(() => {
+            document.querySelectorAll('.service-card, .vm-card, .team-card').forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.borderColor = 'rgba(102, 126, 234, 0.4)';
+                    setTimeout(() => {
+                        card.style.borderColor = 'rgba(102, 126, 234, 0.2)';
+                    }, 300);
+                }, index * 100);
+            });
+        }, 5000);
+
+        // Easter egg - Konami code
+        let konamiCode = [];
+        const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.key);
+            konamiCode = konamiCode.slice(-10);
+            
+            if (konamiCode.join('') === konamiSequence.join('')) {
+                document.body.style.animation = 'rainbow 2s infinite';
+                setTimeout(() => {
+                    document.body.style.animation = '';
+                }, 5000);
+                
+                console.log('%c🎉 Konami Code Activated! You are awesome! 🎉', 'color: #667eea; font-size: 20px; font-weight: bold;');
+            }
+        });
+
+        const rainbowStyle = document.createElement('style');
+        rainbowStyle.textContent = `
+            @keyframes rainbow {
+                0% { filter: hue-rotate(0deg); }
+                100% { filter: hue-rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(rainbowStyle);
+
+        // Performance optimization - Debounce scroll events
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Apply debounce to scroll handler
+        const debouncedScroll = debounce(() => {
+            // Scroll handling code here if needed
+        }, 10);
+
+        window.addEventListener('scroll', debouncedScroll);
+
+        // Accessibility improvements
+        document.querySelectorAll('a, button').forEach(element => {
+            if (!element.getAttribute('aria-label') && element.querySelector('i')) {
+                const icon = element.querySelector('i').className;
+                element.setAttribute('aria-label', `Icon: ${icon}`);
+            }
+        });
+
+        // Print friendly message when page is printed
+        window.addEventListener('beforeprint', () => {
+            console.log('🖨️ Printing Vazann Tech Solution - Company Profile');
+        });
+
+        // Track time on page (analytics simulation)
+        let timeOnPage = 0;
+        setInterval(() => {
+            timeOnPage++;
+            if (timeOnPage % 30 === 0) {
+                console.log(`⏱️ Time on page: ${timeOnPage} seconds`);
+            }
+        }, 1000);
+
+        // Add smooth reveal on scroll for all sections
+        const revealElements = document.querySelectorAll('section');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s, transform 0.6s';
+            revealObserver.observe(el);
+        });
+    </script>
+</body>
+</html>
